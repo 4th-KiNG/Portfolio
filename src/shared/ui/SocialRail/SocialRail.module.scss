@@ -1,0 +1,45 @@
+@use "media" as *;
+@use "mixins" as *;
+
+.rail {
+  position: fixed;
+  left: var(--rail-offset);
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  @include lg {
+    display: none;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.link {
+  display: inline-flex;
+  color: var(--light-slate);
+
+  @include motion-safe {
+    transition: color 200ms ease, transform 200ms ease;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--green);
+    transform: translateY(-3px);
+  }
+}
+
+.line {
+  width: 1px;
+  height: 90px;
+  margin-top: 20px;
+  background: var(--light-slate);
+}

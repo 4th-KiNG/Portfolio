@@ -1,0 +1,91 @@
+@use "media" as *;
+@use "mixins" as *;
+
+.tabs {
+  display: flex;
+  gap: 20px;
+
+  @include sm {
+    flex-direction: column;
+  }
+}
+
+.list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+
+  @include sm {
+    flex-direction: row;
+    overflow-x: auto;
+    @include hide-scrollbar;
+  }
+}
+
+.track {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--lightest-navy);
+
+  @include sm {
+    left: 0;
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+  }
+}
+
+.indicator {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 2px;
+  background: var(--green);
+
+  @include motion-safe {
+    transition: transform 250ms ease;
+  }
+
+  @include sm {
+    left: 0;
+    top: auto;
+    bottom: 0;
+    width: auto;
+    height: 2px;
+  }
+}
+
+.tab {
+  position: relative;
+  height: 42px;
+  padding: 0 20px;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--slate);
+  @include mono(13px);
+
+  @include motion-safe {
+    transition: color 200ms ease, background 200ms ease;
+  }
+
+  &:hover {
+    background: var(--light-navy);
+    color: var(--green);
+  }
+}
+
+.active {
+  color: var(--green);
+  background: var(--light-navy);
+}
+
+.panel {
+  flex: 1;
+  min-width: 0;
+}

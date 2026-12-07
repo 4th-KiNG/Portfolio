@@ -1,0 +1,9 @@
+@use "media" as *;
+@use "mixins" as *;
+
+.scene {
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1px solid var(--lightest-navy);
+  border-radius: var(--radius);
+}

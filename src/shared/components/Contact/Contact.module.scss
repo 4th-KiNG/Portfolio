@@ -1,0 +1,36 @@
+@use "media" as *;
+@use "mixins" as *;
+
+.section {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.heading {
+  font-size: clamp(32px, 5vw, 48px);
+  color: var(--lightest-slate);
+}
+
+.text {
+  margin-top: 20px;
+  color: var(--slate);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 40px;
+  text-align: left;
+}
+
+.success {
+  color: var(--green);
+  @include mono(13px);
+}
+
+.error {
+  color: var(--red);
+  @include mono(13px);
+}

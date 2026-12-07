@@ -1,0 +1,17 @@
+@use "media" as *;
+@use "mixins" as *;
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+
+  @include motion-safe {
+    transition: opacity 500ms ease, transform 500ms ease;
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+}
+
+.revealed {
+  opacity: 1;
+  transform: none;
+}

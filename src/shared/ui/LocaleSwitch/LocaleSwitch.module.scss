@@ -1,0 +1,36 @@
+@use "media" as *;
+@use "mixins" as *;
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  @include mono(13px);
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.divider {
+  color: var(--lightest-navy);
+}
+
+.link {
+  color: var(--slate);
+
+  @include motion-safe {
+    transition: color 200ms ease;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--green);
+  }
+}
+
+.active {
+  color: var(--green);
+}

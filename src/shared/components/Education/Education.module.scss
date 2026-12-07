@@ -1,0 +1,11 @@
+.content {
+  display: grid;
+  gap: 16px;
+  max-width: 70ch;
+}
+
+.documents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}

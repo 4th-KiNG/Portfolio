@@ -1,0 +1,41 @@
+$bp-xl: 1200px;
+$bp-lg: 1080px;
+$bp-md: 900px;
+$bp-sm: 600px;
+$bp-xs: 400px;
+
+@mixin xl {
+  @media (max-width: $bp-xl) {
+    @content;
+  }
+}
+
+@mixin lg {
+  @media (max-width: $bp-lg) {
+    @content;
+  }
+}
+
+@mixin md {
+  @media (max-width: $bp-md) {
+    @content;
+  }
+}
+
+@mixin sm {
+  @media (max-width: $bp-sm) {
+    @content;
+  }
+}
+
+@mixin xs {
+  @media (max-width: $bp-xs) {
+    @content;
+  }
+}
+
+@mixin motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}

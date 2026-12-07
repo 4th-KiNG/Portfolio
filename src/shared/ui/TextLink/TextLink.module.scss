@@ -1,0 +1,6 @@
+@use "media" as *;
+@use "mixins" as *;
+
+.link {
+  @include link-underline;
+}

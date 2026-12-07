@@ -1,0 +1,37 @@
+@use "media" as *;
+@use "mixins" as *;
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 30px 0;
+  color: var(--light-slate);
+  text-align: center;
+  @include mono(12px);
+}
+
+.socials {
+  display: none;
+  gap: 20px;
+
+  @include lg {
+    display: flex;
+  }
+}
+
+.link {
+  display: inline-flex;
+  color: var(--light-slate);
+
+  @include motion-safe {
+    transition: color 200ms ease, transform 200ms ease;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--green);
+    transform: translateY(-3px);
+  }
+}

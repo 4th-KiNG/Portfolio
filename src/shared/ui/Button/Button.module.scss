@@ -1,0 +1,16 @@
+@use "media" as *;
+@use "mixins" as *;
+
+.outline {
+  @include button-outline;
+}
+
+.raised {
+  @include button-raised;
+}
+
+.disabled {
+  opacity: 0.5;
+  cursor: default;
+  pointer-events: none;
+}

@@ -1,0 +1,90 @@
+@use "media" as *;
+@use "mixins" as *;
+
+.grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 50px;
+  align-items: start;
+
+  @include md {
+    grid-template-columns: 1fr;
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: var(--slate);
+}
+
+.highlight {
+  color: var(--green);
+}
+
+.photoWrap {
+  position: relative;
+  max-width: 300px;
+
+  @include md {
+    margin: 0 auto;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--green);
+    border-radius: var(--radius);
+    transform: translate(20px, 20px);
+    z-index: -1;
+
+    @include motion-safe {
+      transition: transform 250ms ease;
+    }
+  }
+
+  &:hover::after {
+    @include motion-safe {
+      transform: translate(15px, 15px);
+    }
+  }
+}
+
+.imageWrap {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+    background: var(--green-tint);
+
+    @include motion-safe {
+      transition: opacity 250ms ease;
+    }
+  }
+}
+
+.photoWrap:hover .imageWrap::after {
+  opacity: 0;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+
+  @include motion-safe {
+    transition: transform 250ms ease;
+  }
+}
+
+.photoWrap:hover .image {
+  @include motion-safe {
+    transform: translate(-5px, -5px);
+  }
+}

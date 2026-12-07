@@ -1,0 +1,133 @@
+@use "media" as *;
+
+@mixin mono($size: 13px) {
+  font-family: var(--font-mono), monospace;
+  font-size: $size;
+}
+
+@mixin link-underline {
+  position: relative;
+  color: var(--green);
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 1px;
+    background: var(--green);
+
+    @include motion-safe {
+      transition: width 200ms ease;
+    }
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    width: 100%;
+  }
+}
+
+@mixin button-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--green);
+  border-radius: var(--radius);
+  color: var(--green);
+  padding: 1rem 1.5rem;
+  @include mono(13px);
+
+  @include motion-safe {
+    transition: background 200ms ease;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: var(--green-tint);
+  }
+}
+
+@mixin button-raised {
+  @include button-outline;
+
+  @include motion-safe {
+    transition: background 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+  }
+
+  &:hover,
+  &:focus-visible {
+    box-shadow: 4px 4px 0 0 var(--green);
+    transform: translate(-4px, -4px);
+  }
+}
+
+@mixin section-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  color: var(--lightest-slate);
+  font-size: var(--fs-section);
+  white-space: nowrap;
+
+  > :first-child {
+    @include mono(var(--fs-section));
+    color: var(--green);
+    font-weight: 400;
+  }
+
+  &::after {
+    content: "";
+    display: block;
+    height: 1px;
+    width: 100%;
+    max-width: 300px;
+    flex: 1;
+    background: var(--lightest-navy);
+  }
+}
+
+@mixin bullet {
+  position: relative;
+  padding-left: 20px;
+
+  &::before {
+    content: "▹";
+    position: absolute;
+    left: 0;
+    top: 0;
+    flex-shrink: 0;
+    color: var(--green);
+  }
+}
+
+@mixin field {
+  width: 100%;
+  background: var(--light-navy);
+  border: 1px solid var(--lightest-navy);
+  border-radius: var(--radius);
+  color: var(--lightest-slate);
+  padding: 12px 14px;
+  font: inherit;
+
+  &::placeholder {
+    color: var(--slate);
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-color: var(--green);
+  }
+}
+
+@mixin hide-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+}

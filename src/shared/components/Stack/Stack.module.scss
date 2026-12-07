@@ -1,0 +1,51 @@
+@use "media" as *;
+@use "mixins" as *;
+
+.grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 50px;
+  align-items: start;
+}
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+
+  @include lg {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include sm {
+    grid-template-columns: 1fr;
+  }
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.groupTitle {
+  color: var(--green);
+  @include mono(13px);
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 20px;
+  color: var(--slate);
+  @include mono(13px);
+
+  @include sm {
+    grid-template-columns: 1fr;
+  }
+}
+
+.skill {
+  @include bullet;
+}

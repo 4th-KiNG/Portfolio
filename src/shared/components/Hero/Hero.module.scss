@@ -1,0 +1,44 @@
+@use "media" as *;
+@use "mixins" as *;
+
+.hero {
+  min-height: calc(100vh - var(--nav-height));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.intro {
+  color: var(--green);
+  @include mono(14px);
+}
+
+.name {
+  font-size: var(--fs-hero);
+  color: var(--lightest-slate);
+  font-weight: 700;
+}
+
+.sub {
+  font-size: var(--fs-hero-sub);
+  color: var(--slate);
+  font-weight: 700;
+  min-height: calc(var(--fs-hero-sub) * 1.1);
+
+  :global(.typed-cursor) {
+    color: var(--green);
+  }
+}
+
+.text {
+  color: var(--slate);
+  max-width: 540px;
+  font-size: var(--fs-lead);
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 30px;
+}

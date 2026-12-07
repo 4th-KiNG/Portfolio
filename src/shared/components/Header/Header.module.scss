@@ -1,0 +1,169 @@
+@use "media" as *;
+@use "mixins" as *;
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 21;
+  height: var(--nav-height);
+  background: rgba(10, 25, 47, 0.85);
+  backdrop-filter: blur(10px);
+
+  @include motion-safe {
+    transition: transform 300ms ease, box-shadow 300ms ease;
+  }
+}
+
+.hidden {
+  transform: translateY(-100%);
+}
+
+.shadow {
+  box-shadow: 0 10px 30px -10px var(--navy-shadow);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 clamp(24px, 5vw, 150px);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--green);
+  border-radius: var(--radius);
+  color: var(--green);
+  @include mono(16px);
+
+  @include motion-safe {
+    transition: background 200ms ease;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: var(--green-tint);
+  }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+
+  @include md {
+    display: none;
+  }
+}
+
+.navList {
+  display: flex;
+  gap: 25px;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--light-slate);
+  @include mono(13px);
+
+  @include motion-safe {
+    transition: color 200ms ease;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--green);
+  }
+}
+
+.navNum {
+  color: var(--green);
+}
+
+.burger {
+  display: none;
+  color: var(--green);
+
+  @include md {
+    display: inline-flex;
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 19;
+  background: var(--navy-shadow);
+  opacity: 0;
+  pointer-events: none;
+
+  @include motion-safe {
+    transition: opacity 300ms ease;
+  }
+}
+
+.overlayVisible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  width: min(75vw, 400px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 24px;
+  overflow-y: auto;
+  background: var(--light-navy);
+  transform: translateX(100%);
+
+  @include motion-safe {
+    transition: transform 300ms ease;
+  }
+}
+
+.menuOpen {
+  transform: translateX(0);
+}
+
+.menuList {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.menuLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--lightest-slate);
+  @include mono(16px);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--green);
+  }
+}
+
+.menuNum {
+  color: var(--green);
+  @include mono(14px);
+}
